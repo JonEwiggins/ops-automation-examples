@@ -345,7 +345,7 @@
     },
     {
       "parameters": {
-        "sendTo": "jwiggins3686@gmail.com",
+        "sendTo": "REDACTED",
         "subject": "B-1 Alert",
         "message": "={{ $json.Name }} has {{ $json[\"Days Left\"] }} days left this year{{ $json[\"Currently in US?\"] === \"Yes\" ? \" (projected exhaustion: \" + $json[\"Projected Exhaustion\"] + \")\" : \" — currently outside the US; any new trip must be \" + $json[\"Days Left\"] + \" days or fewer\" }}",
         "options": {}
