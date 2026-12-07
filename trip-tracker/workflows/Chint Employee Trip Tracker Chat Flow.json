@@ -67,7 +67,7 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=667416858#gid=667416858",
+          "value": "https://docs.google.com/spreadsheets/d/REDACTED/edit",
           "mode": "url"
         },
         "sheetName": {
@@ -75,7 +75,7 @@
           "value": 610050690,
           "mode": "list",
           "cachedResultName": "Summary",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit#gid=610050690"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit"
         },
         "options": {}
       },
