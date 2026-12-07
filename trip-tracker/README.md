@@ -19,7 +19,7 @@ Plus a capacity pivot grouping Summary by skillset. A–C share one n8n canvas; 
 
 ![Chat query test](screenshots/Chat-Query.png)
 
-*Chat query layer. I deliberately asked for a skillset that isn't in the Summary tab, to confirm the agent calls the sheet and says "not found" rather than inventing an answer.*
+*Chat query layer — "not found" test, see Verification.*
 
 **Verification.** A formula-driven sandbox tab (`Summary_check`) computes the same figures independently; a ✓/✗ column compares every workflow-written field. First run surfaced a one-day timezone offset in the Code node, fixed; all rows now match. For the query layer, I deliberately asked for a skillset that isn't in the Summary tab, to confirm the agent calls the sheet and reports "not found" rather than inventing an answer.
 
@@ -31,7 +31,7 @@ Plus a capacity pivot grouping Summary by skillset. A–C share one n8n canvas; 
 
 ![Alert email](screenshots/Alert-Email.png)
 
-**Status.** Proof of concept, presented to Noark Electric on December 7, 2026. I will be granted full access to manage these stays and liaise with our partners to ensure we have the staff on-hand that we need without wasting time resources
+**Status.** Proof of concept, presented to Noark Electric on December 7, 2026. Approved: I'll be given full access to manage these stays and liaise with our joint-venture partners, so we have the staff on site when we need them without wasting time or resources.
 
 **Design notes.** Employee IDs rather than names as keys (names drift across romanizations); limit and year live in a Config tab, not in code; Summary is write-only by the workflow so humans can't corrupt it.
 
