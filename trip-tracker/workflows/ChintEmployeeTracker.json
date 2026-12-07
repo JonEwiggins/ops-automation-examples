@@ -38,7 +38,7 @@
         "documentId": {
           "__rl": true,
           "mode": "url",
-          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=0#gid=0",
+          "value": "https://docs.google.com/spreadsheets/d/REDACTED/edit",
           "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
         },
         "sheetName": {
@@ -71,7 +71,7 @@
         "documentId": {
           "__rl": true,
           "mode": "url",
-          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=0#gid=0",
+          "value": "https://docs.google.com/spreadsheets/d/REDACTED/edit",
           "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
         },
         "sheetName": {
@@ -104,7 +104,7 @@
         "documentId": {
           "__rl": true,
           "mode": "url",
-          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=0#gid=0",
+          "value": "https://docs.google.com/spreadsheets/d/REDACTED/edit",
           "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
         },
         "sheetName": {
@@ -136,7 +136,7 @@
         "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
-          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=610050690#gid=610050690",
+          "value": "https://docs.google.com/spreadsheets/d/REDACTED/edit",
           "mode": "url"
         },
         "sheetName": {
@@ -280,7 +280,7 @@
       "parameters": {
         "documentId": {
           "__rl": true,
-          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=2075332454#gid=2075332454",
+          "value": "https://docs.google.com/spreadsheets/d/REDACTED/edit",
           "mode": "url"
         },
         "sheetName": {
@@ -371,7 +371,7 @@
         "operation": "append",
         "documentId": {
           "__rl": true,
-          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=2075332454#gid=2075332454",
+          "value": "https://docs.google.com/spreadsheets/d/REDACTED/edit",
           "mode": "url"
         },
         "sheetName": {
