@@ -1,0 +1,692 @@
+{
+  "name": "Chint Employee Trip Tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -512,
+        -352
+      ],
+      "id": "00a5414a-42f2-4a72-8712-71278da57cea",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "const trips = $('Trips').all().map(i => i.json);\nconst employees = $('Employees').all().map(i => i.json);\nconst config = Object.fromEntries($('Config').all().map(i => [i.json.Key, i.json.Value]));\n\nconst year = Number(config.year);\nconst limit = Number(config.day_limit);\nconst yStart = new Date(Date.UTC(year, 0, 1));\nconst yEnd = new Date(Date.UTC(year, 11, 31));\nconst n = new Date();\nconst today = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));\nconst d = s => new Date(s + 'T00:00:00Z');\nconst iso = x => x.toISOString().slice(0,10);\nconst DAY = 86400000;\n\nconst used = {}, current = {};\nfor (const t of trips) {\n  if (!t['Employee ID'] || !t['Entry Date']) continue;\n  const entry = d(t['Entry Date']);\n  const open = !t['Exit Date'];\n  const exit = open ? today : d(t['Exit Date']);\n  const s = entry > yStart ? entry : yStart;\n  const e = exit < yEnd ? exit : yEnd;\n  const days = Math.max(0, Math.round((e - s) / DAY) + 1);\n  used[t['Employee ID']] = (used[t['Employee ID']] || 0) + days;\n  if (open) current[t['Employee ID']] = t['Entry Date'];\n}\n\nreturn employees.filter(e => e['Employee ID']).map(e => {\n  const id = e['Employee ID'];\n  const u = used[id] || 0, left = limit - u;\n  const inUS = id in current;\n  let proj = '';\n  if (inUS) {\n    const p = new Date(today.getTime() + left * DAY);\n    proj = p > yEnd ? 'Resets 1/1' : iso(p);\n  }\n  return { json: {\n    'Employee ID': id, 'Name': e.Name, 'Skillset': e.Skillset,\n    'Days Used': u, 'Days Left': left,\n    'Currently in US?': inUS ? 'Yes' : 'No',\n    'Current Entry Date': current[id] || '',\n    'Projected Exhaustion': proj, 'Last Calculated': iso(today)\n  }};\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        160,
+        -352
+      ],
+      "id": "a66e742c-8a2e-4fb3-8ab7-8852b2f810a1",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=0#gid=0",
+          "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trips",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        -352
+      ],
+      "id": "411eff2a-2e69-4a91-bc1d-7f306c1b16f9",
+      "name": "Trips",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WQAnsqK04CCGVcEq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=0#gid=0",
+          "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 667416858,
+          "mode": "list",
+          "cachedResultName": "Employees",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit#gid=667416858"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -160,
+        -352
+      ],
+      "id": "bf1d0354-88cb-40ef-908e-b764193d508c",
+      "name": "Employees",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WQAnsqK04CCGVcEq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=0#gid=0",
+          "__regex": "https:\\/\\/(?:drive|docs)\\.google\\.com(?:\\/.*|)\\/d\\/([0-9a-zA-Z\\-_]+)(?:\\/.*|)"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1012402489,
+          "mode": "list",
+          "cachedResultName": "Config",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit#gid=1012402489"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -320,
+        -352
+      ],
+      "id": "d43aa087-606a-4017-85ab-11334834ac3a",
+      "name": "Config",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WQAnsqK04CCGVcEq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=610050690#gid=610050690",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 610050690,
+          "mode": "list",
+          "cachedResultName": "Summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit#gid=610050690"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Employee ID"
+          ],
+          "schema": [
+            {
+              "id": "Employee ID",
+              "displayName": "Employee ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Skillset",
+              "displayName": "Skillset",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Days Used",
+              "displayName": "Days Used",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Days Left",
+              "displayName": "Days Left",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Currently in US?",
+              "displayName": "Currently in US?",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Current Entry Date",
+              "displayName": "Current Entry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Projected Exhaustion",
+              "displayName": "Projected Exhaustion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Calculated",
+              "displayName": "Last Calculated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        -352
+      ],
+      "id": "d2e1d5fe-8258-4ac3-81c7-b35e0d304f9b",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WQAnsqK04CCGVcEq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7,
+              "triggerAtMinute": 15
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -496,
+        -144
+      ],
+      "id": "4fdb4b3b-4b5d-48de-ac4f-07793b60db12",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=2075332454#gid=2075332454",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 610050690,
+          "mode": "list",
+          "cachedResultName": "Summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit#gid=610050690"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -304,
+        -144
+      ],
+      "id": "42b505dd-58d5-4496-b67f-8931fddf3fda",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WQAnsqK04CCGVcEq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "430efb52-e5c5-4952-8ff5-89a37b18c9ea",
+              "leftValue": "={{ $json[\"Days Left\"] }}",
+              "rightValue": 30,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -144,
+        -144
+      ],
+      "id": "afcfbcf9-629c-4e69-84bc-95f9b4c57181",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "sendTo": "jwiggins3686@gmail.com",
+        "subject": "B-1 Alert",
+        "message": "={{ $json.Name }} has {{ $json[\"Days Left\"] }} days left this year{{ $json[\"Currently in US?\"] === \"Yes\" ? \" (projected exhaustion: \" + $json[\"Projected Exhaustion\"] + \")\" : \" — currently outside the US; any new trip must be \" + $json[\"Days Left\"] + \" days or fewer\" }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        16,
+        -144
+      ],
+      "id": "85cf57f5-54ea-49db-b232-93609b4d9398",
+      "name": "Send a message",
+      "webhookId": "e68d94bf-e763-49b6-b41f-137164b2ca29",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "G1XpAtJW55cmpL3a",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=2075332454#gid=2075332454",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Trips",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Notes": "={{ $json.Notes }}",
+            "Trip ID": "={{ $json[\"Trip ID\"] }}",
+            "Employee ID": "={{ $json[\"Employee ID\"] }}",
+            "Entry Date": "={{ $json[\"Entry Date\"] }}",
+            "Exit Date": "={{ $json[\"Exit Date\"] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Trip ID",
+              "displayName": "Trip ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employee ID",
+              "displayName": "Employee ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Entry Date",
+              "displayName": "Entry Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Exit Date",
+              "displayName": "Exit Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employee Name",
+              "displayName": "Employee Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Days in This Trip",
+              "displayName": "Days in This Trip",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Validation",
+              "displayName": "Validation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ad4edad9-f34d-4563-b268-3b99903420d3",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -304,
+        32
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WQAnsqK04CCGVcEq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Chint Employee Trip Tracker",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Trip ID",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Employee ID",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Entry Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Exit Date",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "Notes",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {
+          "path": "trip-intake"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -496,
+        32
+      ],
+      "id": "e7368b95-e584-46fb-98fd-b577f3d9145f",
+      "name": "On form submission1",
+      "webhookId": "e9ec19d1-649b-42fb-b2ed-852dc4ab2fdd"
+    },
+    {
+      "parameters": {
+        "content": "A - Daily tally"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -816,
+        -384
+      ],
+      "id": "974557d5-3adc-428a-8fe0-704981f80f47",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "B - Automated Message\n"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -816,
+        -176
+      ],
+      "id": "8f370b62-2b66-43e7-aae2-c5652c0bea40",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "C - Update Form"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -816,
+        32
+      ],
+      "id": "d9d9d5c4-7816-4ea7-96b0-1306050316e2",
+      "name": "Sticky Note2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trips": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Employees": {
+      "main": [
+        [
+          {
+            "node": "Trips",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Employees",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7ca9a84d-a987-4ee9-a18f-ff607d3ff5b1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "be706887451fe86390158965b5c94bef8b28a3f13e80c06a48577e324e6aff7e"
+  },
+  "id": "seOgGKm7c6LTqrgF",
+  "tags": []
+}

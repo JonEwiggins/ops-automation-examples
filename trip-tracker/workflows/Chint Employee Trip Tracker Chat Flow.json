@@ -1,0 +1,172 @@
+{
+  "name": "Chint Employee Trip Tracker Chat Flow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -368,
+        -16
+      ],
+      "id": "f17c1cf6-dcf8-49eb-841a-2ba37366ee4d",
+      "name": "When chat message received",
+      "webhookId": "a76fb636-7e4e-4ff3-8c10-304e0c636cc8"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You answer questions about B-1 visa day budgets for Chint employees. Always call get_summary first, then answer from its rows only. Employees may be referred to by Name or Employee ID. \"Days Left\" is the remaining allowance for the calendar year; it resets on 1 January. For skillset questions, group rows by Skillset and report count of employees, total Days Left, and who is currently in the US. Never invent employees or numbers; if a name isn't found, say so. "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -160,
+        -16
+      ],
+      "id": "6291c11f-37d5-4243-8064-8fa8a2c04eab",
+      "name": "AI Agent",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        -304,
+        192
+      ],
+      "id": "cf36efa2-da50-4047-9d58-590c2cad22f5",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "cPKjBQmxv3kCdBq7",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -160,
+        192
+      ],
+      "id": "c3aa49c6-7cbc-4b28-b91a-339e915a0a63",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit?gid=667416858#gid=667416858",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 610050690,
+          "mode": "list",
+          "cachedResultName": "Summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13fIGKArTP8bjDQ-1X603P30phXS_hwPnsAYulSuiwkQ/edit#gid=610050690"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -16,
+        192
+      ],
+      "id": "f91d312a-fcef-43cb-b2a3-04efc25345f6",
+      "name": "get_summary",
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WQAnsqK04CCGVcEq",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "Returns every employee's Employee ID, Name, Skillset, Days Used, Days Left,..."
+    },
+    {
+      "parameters": {
+        "content": "D - Query"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        -48
+      ],
+      "id": "4f88b922-3a59-48e1-8e24-fea388e6a225",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_summary": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ea2e3171-7df6-4d98-a3bb-a7754cdb199d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "be706887451fe86390158965b5c94bef8b28a3f13e80c06a48577e324e6aff7e"
+  },
+  "id": "Uil07xTBmal14ok3",
+  "tags": []
+}
