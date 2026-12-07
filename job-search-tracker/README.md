@@ -11,7 +11,7 @@
 
 **What I learned.** Form field labels must match sheet headers character-for-character, or n8n creates duplicate columns; mapping columns manually (not "map automatically") stops form metadata (`submittedAt`, `formMode`) leaking into the sheet. This was the pattern the [B-1 Trip Tracker](../trip-tracker/) was built on.
 
-![Workflow canvas](screenshots/canvas.png)
-![Intake form](screenshots/form.png)
+![Workflow canvas](screenshots/application-tracker-canvas.png)
+![Intake form](screenshots/job-search-form.png)
 
 **Files.** `screenshots/`; `workflows/` (n8n JSON export, credentials removed).
