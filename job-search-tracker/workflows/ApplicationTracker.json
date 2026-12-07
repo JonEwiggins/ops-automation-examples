@@ -8,14 +8,14 @@
           "value": "1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw",
           "mode": "list",
           "cachedResultName": "Application Tracker",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit"
         },
         "options": {}
       },
@@ -87,8 +87,8 @@
     },
     {
       "parameters": {
-        "fromEmail": "jwiggins3686@gmail.com",
-        "toEmail": "jwiggins3686@gmail.com",
+        "fromEmail": "REDACTED",
+        "toEmail": "REDACTED",
         "subject": "Stale Applications",
         "html": "=Applications with no update in 14+ days:\n\n{{ $json.data.map(r => `• ${r.Organisation} — ${r.Role} (applied ${r[\"Date applied\"]})`).join(\"\\n\") }}",
         "options": {}
@@ -117,14 +117,14 @@
           "value": "1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw",
           "mode": "list",
           "cachedResultName": "Application Tracker",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit"
         },
         "columns": {
           "mappingMode": "defineBelow",
