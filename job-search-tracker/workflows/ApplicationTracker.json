@@ -1,0 +1,337 @@
+{
+  "name": "ApplicationTracker",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw",
+          "mode": "list",
+          "cachedResultName": "Application Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "da25fbb8-291f-478f-a0e5-e2140f0a9ab1",
+      "name": "Get row(s) in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WQAnsqK04CCGVcEq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        64,
+        0
+      ],
+      "id": "1fcfd289-74de-4dc0-9f0c-6e4192e1b8be",
+      "name": "Schedule Trigger1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "84dd01bc-4b0e-406e-8712-1729a4e7d866",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        384,
+        0
+      ],
+      "id": "409120ca-64b9-43f3-8f15-d2a86caf8d8f",
+      "name": "Filter1"
+    },
+    {
+      "parameters": {
+        "fromEmail": "jwiggins3686@gmail.com",
+        "toEmail": "jwiggins3686@gmail.com",
+        "subject": "Stale Applications",
+        "html": "=Applications with no update in 14+ days:\n\n{{ $json.data.map(r => `• ${r.Organisation} — ${r.Role} (applied ${r[\"Date applied\"]})`).join(\"\\n\") }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        0
+      ],
+      "id": "9cc0ece3-6cdf-405d-8589-d9d91e7fdabb",
+      "name": "Send an Email",
+      "webhookId": "325cd560-1351-4713-8cc2-688bc51ee1b7",
+      "credentials": {
+        "smtp": {
+          "id": "hJA86WUOlfgZ6lvL",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw",
+          "mode": "list",
+          "cachedResultName": "Application Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KCB8nSukYOSrmm-JUExfdFEbrecsr0Tm78iJnsHoFcw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Organization": "={{ $json.Organization }}",
+            "Role": "={{ $json.Role }}",
+            "Notes": "={{ $json.Notes }}",
+            "Date Applied": "={{ $json[\"Date Applied\"] }}",
+            "Status": "={{ $json[\"Status\"] }}",
+            "Last Updated": "={{ $json[\"Last Updated\"] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Organization",
+              "displayName": "Organization",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Role",
+              "displayName": "Role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date Applied",
+              "displayName": "Date Applied",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Updated",
+              "displayName": "Last Updated",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ec8dff62-60fb-4ed3-84f4-97e2f3c2fcb6",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        -176
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WQAnsqK04CCGVcEq",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Application Tracker",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Organization",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Role",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Date Applied",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Status",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Applied"
+                  },
+                  {
+                    "option": "Interview"
+                  },
+                  {
+                    "option": "Offer"
+                  },
+                  {
+                    "option": "Rejected"
+                  },
+                  {
+                    "option": "Withdrawn"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Last Updated",
+              "fieldType": "date"
+            },
+            {
+              "fieldLabel": "Notes",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        64,
+        -176
+      ],
+      "id": "688c80e5-827d-4ed2-8fd1-3a0993f5d24d",
+      "name": "On form submission1",
+      "webhookId": "cf0f80a9-c86f-49ec-919f-64488a41da64"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "f557f66e-c694-45be-b1bb-33a70792aa89",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "be706887451fe86390158965b5c94bef8b28a3f13e80c06a48577e324e6aff7e"
+  },
+  "id": "m4hIpj3D6JqApFUW",
+  "tags": []
+}
